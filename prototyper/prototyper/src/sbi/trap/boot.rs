@@ -70,8 +70,8 @@ pub extern "C" fn boot_handler(ctx: &mut BootContext) {
             }
             riscv::asm::wfi();
         }
-        _ => {
-            unreachable!("Boot stage hsm should be start or stop.");
+        e => {
+            unreachable!("Boot stage hsm should be start or stop.{e:?}");
         }
     }
 }

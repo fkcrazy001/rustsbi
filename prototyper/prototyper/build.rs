@@ -14,7 +14,7 @@ fn main() {
 const LINKER_SCRIPT: &[u8] = b"OUTPUT_ARCH(riscv)
 ENTRY(_start) 
 SECTIONS {
-    . = 0x80000000;
+    . = 0x00000;
 
     . = ALIGN(0x1000); /* Need this to create proper sections */
     sbi_start = .;
@@ -86,7 +86,7 @@ SECTIONS {
     . = ALIGN(0x1000);
     sbi_end = .;
 
-    .text 0x80200000 : ALIGN(0x1000) {
+    .text 0x0200000 : ALIGN(0x1000) {
         *(.payload)
     }
 }";

@@ -110,7 +110,7 @@ extern "C" fn rust_main(_hart_id: usize, opaque: usize, nonstandard_a2: usize) {
         local_remote_hsm().start(NextStage {
             start_addr: next_addr,
             next_mode: mpp,
-            opaque: fdt_address,
+            opaque: boot_hart_info.fdt_address,
         });
 
         info!(
